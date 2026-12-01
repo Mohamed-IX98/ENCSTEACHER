@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Department Topic | Damietta University</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Back to Department Home">
+        <div class="brand-crest" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="36" height="36" fill="none">
+            <rect width="40" height="40" rx="10" fill="url(#crestGrad)" />
+            <path d="M12 15L20 11L28 15L20 19L12 15Z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M14.5 17.5V23.5C14.5 25 17 26.5 20 26.5C23 26.5 25.5 25 25.5 23.5V17.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+            <path d="M28 15.5V22" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="crestGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0F2744"/>
+                <stop offset="1" stop-color="#1D6FA5"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-uni" id="brand-uni">Damietta University</span>
+          <span class="brand-dept" id="brand-faculty">Faculty of Specific Education</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Department Menu">
+        <ul class="nav-list" id="top-menu-list">
+          <!-- Populated dynamically from team-data.js -->
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle Dark / Light Mode">
+          🌙
+        </button>
+        <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="topic-page-main">
+    <div class="container">
+      <!-- Breadcrumb + Back Button -->
+      <div class="topic-topbar">
+        <a href="index.html" class="back-home-btn">← Back to Home Page</a>
+        <div class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <span id="crumb-title">Topic</span>
+        </div>
+      </div>
+
+      <!-- Main Topic Article Card -->
+      <article class="topic-hero-card">
+        <div class="topic-meta-row">
+          <div class="topic-icon-xl" id="topic-icon">🎓</div>
+          <div class="topic-badges">
+            <span class="panel-step" id="topic-step">Topic 1 of 6</span>
+            <span class="read-time-badge" id="topic-read-time">⏱️ 1 min read</span>
+          </div>
+        </div>
+
+        <span class="topic-tagline" id="topic-tagline"></span>
+        <h1 class="topic-title" id="topic-heading">Loading...</h1>
+        <p class="topic-paragraph" id="topic-paragraph"></p>
+
+        <!-- Key Highlights -->
+        <div class="highlights-box" id="highlights-box">
+          <h3>Key Highlights</h3>
+          <ul class="highlights-list" id="highlights-list"></ul>
+        </div>
+
+        <!-- Author & Interactive Copy Action -->
+        <div class="topic-footer">
+          <div class="author-chip">
+            <span class="author-avatar" id="author-avatar">M1</span>
+            <div>
+              <div class="author-name" id="author-name"></div>
+              <div class="author-role" id="author-role"></div>
+            </div>
+          </div>
+
+          <div class="topic-actions">
+            <button type="button" class="btn btn-secondary" id="copy-btn">📋 Copy Paragraph</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Previous / Next Page Navigation -->
+      <nav class="topic-pagination" aria-label="Topic Navigation">
+        <a href="#" class="page-nav-card" id="prev-topic-link">
+          <span class="page-nav-dir">← Previous Page</span>
+          <strong id="prev-topic-title">Previous</strong>
+        </a>
+        <a href="#" class="page-nav-card page-nav-next" id="next-topic-link">
+          <span class="page-nav-dir">Next Page →</span>
+          <strong id="next-topic-title">Next</strong>
+        </a>
+      </nav>
+
+      <!-- Quick Icon Switcher Strip -->
+      <section class="quick-switcher">
+        <h2>Jump to Another Aspect</h2>
+        <div class="quick-icon-strip" id="quick-icon-strip">
+          <!-- Populated dynamically from team-data.js -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        <strong>Damietta University</strong> — Faculty of Specific Education —
+        Computer Science Teacher Department (English Section)
+      </p>
+      <p class="footer-sub">Basic English for Computer • Level 1 • Task 10 Interactive Web Home Page</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="team-data.js"></script>
+  <script src="common.js"></script>
+  <script src="topic.js"></script>
+</body>
+</html>

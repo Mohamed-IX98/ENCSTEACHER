@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Computer Science Teacher Department (English Section) | Damietta University</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Header & Navigation Menu -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Department Home">
+        <div class="brand-crest" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="36" height="36" fill="none">
+            <rect width="40" height="40" rx="10" fill="url(#crestGrad)" />
+            <path d="M12 15L20 11L28 15L20 19L12 15Z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M14.5 17.5V23.5C14.5 25 17 26.5 20 26.5C23 26.5 25.5 25 25.5 23.5V17.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+            <path d="M28 15.5V22" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="crestGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0F2744"/>
+                <stop offset="1" stop-color="#1D6FA5"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-uni" id="brand-uni">Damietta University</span>
+          <span class="brand-dept" id="brand-faculty">Faculty of Specific Education</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Department Menu">
+        <ul class="nav-list" id="top-menu-list">
+          <!-- Populated dynamically from team-data.js -->
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle Dark / Light Mode">
+          🌙
+        </button>
+        <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero: Headline + Explanatory Paragraph -->
+    <section class="hero" id="hero-section">
+      <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="hero-badge" id="hero-badge">Damietta University • Faculty of Specific Education</span>
+          <h1 class="hero-headline" id="hero-headline">
+            Shaping Bilingual Tech Educators for Tomorrow's Classrooms
+          </h1>
+          <p class="hero-paragraph" id="hero-paragraph"></p>
+
+          <div class="hero-actions">
+            <a href="#aspects" class="btn btn-primary" id="hero-cta">Explore 6 Department Aspects</a>
+            <button type="button" class="btn btn-outline" id="random-topic-btn">🎲 Surprise Topic</button>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Interactive Department Dashboard">
+          <div class="hero-card-header">
+            <div class="hero-card-title-wrap">
+              <span class="status-dot"></span>
+              <span>Department Live Hub</span>
+            </div>
+            <div class="hero-tabs" role="tablist">
+              <button type="button" class="hero-tab active" data-tab="overview" role="tab" aria-selected="true">Overview</button>
+              <button type="button" class="hero-tab" data-tab="skills" role="tab" aria-selected="false">Skills</button>
+            </div>
+          </div>
+
+          <div class="hero-tab-panel" id="tab-overview">
+            <ul class="info-list">
+              <li>
+                <span class="info-label">University</span>
+                <strong id="info-uni">Damietta University</strong>
+              </li>
+              <li>
+                <span class="info-label">Faculty</span>
+                <strong id="info-faculty">Faculty of Specific Education</strong>
+              </li>
+              <li>
+                <span class="info-label">Department</span>
+                <strong id="info-dept">Computer Science Teacher (English)</strong>
+              </li>
+              <li>
+                <span class="info-label">Active Team Pages</span>
+                <strong id="info-count" class="stat-highlight">0 Members</strong>
+              </li>
+            </ul>
+          </div>
+
+          <div class="hero-tab-panel hidden" id="tab-skills">
+            <p class="skills-intro">Core pillars our students master in English:</p>
+            <div class="skill-pills">
+              <span class="skill-pill">Programming</span>
+              <span class="skill-pill">Web Design</span>
+              <span class="skill-pill">Databases</span>
+              <span class="skill-pill">AI &amp; EdTech</span>
+              <span class="skill-pill">Networks</span>
+              <span class="skill-pill">Teaching Methods</span>
+            </div>
+            <div class="live-metrics">
+              <div class="metric-box">
+                <strong data-count="100">100%</strong>
+                <span>English Medium</span>
+              </div>
+              <div class="metric-box">
+                <strong id="metric-team-num">6</strong>
+                <span>Interactive Pages</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Interactive Icon Menu Hub -->
+    <section class="aspects-section" id="aspects">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Interactive Menu • Click Any Icon</span>
+            <h2>Explore Our Department Aspects</h2>
+            <p class="section-subtitle">
+              Click any icon card below to open its dedicated page and read that team member's paragraph.
+            </p>
+          </div>
+
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input
+              type="search"
+              id="topic-search"
+              placeholder="Filter topics or members..."
+              aria-label="Filter topics or team members"
+            />
+          </div>
+        </div>
+
+        <!-- 6 Interactive Icon Cards (Navigate to topic.html?id=...) -->
+        <div class="icon-cards-grid" id="icon-cards-grid">
+          <!-- Populated dynamically from team-data.js -->
+        </div>
+
+        <div class="empty-search hidden" id="empty-search">
+          No matching topics found. Try another keyword!
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Preview All Toggle -->
+    <section class="team-section" id="team">
+      <div class="container">
+        <div class="team-header">
+          <div>
+            <span class="section-eyebrow">Group Contributors</span>
+            <h2>Team Roster (<span id="team-count-badge">0</span> Members)</h2>
+          </div>
+          <button type="button" class="btn btn-secondary" id="toggle-all-preview">
+            📄 Show All Paragraphs Summary
+          </button>
+        </div>
+
+        <div class="all-sections-grid hidden" id="all-preview-grid">
+          <!-- Populated dynamically when toggled -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        <strong>Damietta University</strong> — Faculty of Specific Education —
+        Computer Science Teacher Department (English Section)
+      </p>
+      <p class="footer-sub">Basic English for Computer • Level 1 • Task 10 Interactive Web Home Page</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://unpkg.com/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
+  <script src="team-data.js"></script>
+  <script src="common.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
