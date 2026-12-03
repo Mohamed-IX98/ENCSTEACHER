@@ -63,6 +63,10 @@
     const hero = document.getElementById("hero-section");
     if (!canvas || !hero) return;
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (common.prefersLite()) {
+      canvas.remove();
+      return;
+    }
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
@@ -70,12 +74,14 @@
     let width = 0;
     let height = 0;
     let particles = [];
+    let rafId = null;
+    let visible = true;
     const mouse = { x: null, y: null, radius: 140 };
 
     function resize() {
       width = canvas.width = hero.offsetWidth;
       height = canvas.height = hero.offsetHeight;
-      const count = Math.min(46, Math.max(22, Math.floor((width * height) / 22000)));
+      const count = Math.min(30, Math.max(16, Math.floor((width * height) / 34000)));
       particles = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
@@ -152,10 +158,35 @@
         }
       }
 
-      window.requestAnimationFrame(tick);
+      if (visible && !document.hidden) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        rafId = null;
+      }
     }
 
-    window.requestAnimationFrame(tick);
+    function start() {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    }
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        visible = entries[0].isIntersecting;
+        if (visible) start();
+        else if (rafId !== null) {
+          window.cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }).observe(hero);
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) start();
+    });
+
+    start();
   }
 
   function renderIconCards(filterQuery) {
@@ -232,19 +263,6 @@
 
       els.iconCardsGrid.appendChild(card);
     });
-
-    if (window.lucide && typeof window.lucide.createIcons === "function") {
-      window.lucide.createIcons();
-    }
-    if (window.VanillaTilt && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const cards = els.iconCardsGrid.querySelectorAll(".icon-card");
-      window.VanillaTilt.init(cards, {
-        max: 6,
-        speed: 450,
-        glare: true,
-        "max-glare": 0.12
-      });
-    }
   }
 
   function renderAllPreview() {
@@ -307,6 +325,7 @@
 
     if (els.toggleAllBtn) {
       els.toggleAllBtn.addEventListener("click", () => {
+        if (!els.allPreviewGrid.childElementCount) renderAllPreview();
         const isHidden = els.allPreviewGrid.classList.toggle("hidden");
         els.toggleAllBtn.textContent = isHidden
           ? "📄 Show All Paragraphs Summary"
@@ -326,9 +345,7 @@
     initHeroConstellation();
     common.renderTopMenu(sections, null);
     renderIconCards("");
-    renderAllPreview();
     bindEvents();
-    common.initExternalLibs();
   }
 
   init();

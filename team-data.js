@@ -29,8 +29,8 @@ window.PAGE_DATA = {
       icon: "🎓",
       lucideIcon: "graduation-cap",
       tagline: "Where technology meets inspiring education",
-      authorName: "Member 1 (اكتب الاسم هنا)",
-      authorRole: "Team Leader • Vision & Identity",
+      authorName: "Member 1 (Mohamed Elsaied Mosa)",
+      authorRole: "Team Member • Vision & Identity",
       heading: "Our Vision: Bridging Code and Classroom",
       paragraph:
         "In a world powered by algorithms and smart classrooms, great teachers are the true architects of the future. Our English Section at Damietta University blends computer science mastery with global academic language, empowering students to read international research, build modern tech projects, and explain complex digital ideas with clarity, confidence, and creativity.",
@@ -46,7 +46,7 @@ window.PAGE_DATA = {
       icon: "💻",
       lucideIcon: "code-2",
       tagline: "From programming logic to interactive media",
-      authorName: "Member 2 (اكتب الاسم هنا)",
+      authorName: "Member 2 (Mennatallah Mosatafa Atia Hammad)",
       authorRole: "Team Member • Academic Courses",
       heading: "A Curriculum Built for Real-World Impact",
       paragraph:
@@ -63,7 +63,7 @@ window.PAGE_DATA = {
       icon: "🖥️",
       lucideIcon: "monitor",
       tagline: "Hands-on practice in equipped computer labs",
-      authorName: "Member 3 (اكتب الاسم هنا)",
+      authorName: "Member 3 (Jana Waheed Ahmed Abdou)",
       authorRole: "Team Member • Labs & Facilities",
       heading: "Inside Our Computer Labs & Studios",
       paragraph:
@@ -80,7 +80,7 @@ window.PAGE_DATA = {
       icon: "🚀",
       lucideIcon: "users",
       tagline: "Teamwork, hackathons, and creative energy",
-      authorName: "Member 4 (اكتب الاسم هنا)",
+      authorName: "Member 4 (Hesham Tarek El_Baz)",
       authorRole: "Team Member • Student Activities",
       heading: "Beyond Lectures: Campus Energy & Teamwork",
       paragraph:
@@ -97,7 +97,7 @@ window.PAGE_DATA = {
       icon: "🤖",
       lucideIcon: "cpu",
       tagline: "AI tools, e-learning, and modern edtech",
-      authorName: "Member 5 (اكتب الاسم هنا)",
+      authorName: "Member 5 (Mohamed Mohamed Eldeeb)",
       authorRole: "Team Member • Digital Innovation",
       heading: "Embracing AI & Next-Gen Learning Tools",
       paragraph:
@@ -114,7 +114,7 @@ window.PAGE_DATA = {
       icon: "🌟",
       lucideIcon: "compass",
       tagline: "Open doors in schools, edtech, and software",
-      authorName: "Member 6 (اكتب الاسم هنا)",
+      authorName: "Member 6 (Mohanad Mohamed Atia)",
       authorRole: "Team Member • Career Paths",
       heading: "Where Our Degree Takes Us Next",
       paragraph:

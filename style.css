@@ -1297,3 +1297,50 @@ main,
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- Lite mode: phones and touch screens ---------- */
+@media (max-width: 900px), (pointer: coarse) {
+  .mesh-gradient-bg,
+  .hero-canvas,
+  .liquid-trail-canvas,
+  .hero::after {
+    display: none !important;
+  }
+
+  body {
+    background-image:
+      radial-gradient(38rem 26rem at 6% -6%, rgba(59, 130, 246, 0.16), transparent 62%),
+      radial-gradient(30rem 22rem at 104% 14%, rgba(217, 70, 239, 0.12), transparent 62%),
+      radial-gradient(34rem 24rem at 50% 104%, rgba(6, 182, 212, 0.12), transparent 64%);
+  }
+
+  [data-theme="dark"] body {
+    background-image:
+      radial-gradient(38rem 26rem at 6% -6%, rgba(99, 102, 241, 0.2), transparent 62%),
+      radial-gradient(30rem 22rem at 104% 14%, rgba(217, 70, 239, 0.14), transparent 62%),
+      radial-gradient(34rem 24rem at 50% 104%, rgba(34, 211, 238, 0.12), transparent 64%);
+  }
+
+  .site-header,
+  .hero-badge,
+  .hero-card,
+  .icon-card,
+  .section-card,
+  .topic-hero-card,
+  .page-nav-card {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .site-header,
+  .icon-card,
+  .section-card,
+  .topic-hero-card,
+  .page-nav-card {
+    background-color: var(--bg);
+  }
+
+  .hero-card {
+    box-shadow: none;
+  }
+}

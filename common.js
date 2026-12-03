@@ -90,6 +90,11 @@
     setTimeout(() => {
       window.location.href = url;
     }, 200);
+    // If the browser blocks or stalls the navigation, bring the page back instead of
+    // leaving the visitor on a blank, faded screen.
+    setTimeout(() => {
+      document.body.classList.remove("page-leaving");
+    }, 1500);
   }
 
   function initPageTransitions() {
@@ -117,34 +122,51 @@
     });
   }
 
+  const ICON_PATHS = {
+    "graduation-cap":
+      '<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',
+    "code-2": '<path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/>',
+    monitor:
+      '<rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/>',
+    users:
+      '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    cpu:
+      '<rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/>',
+    compass:
+      '<path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/><circle cx="12" cy="12" r="10"/>'
+  };
+
   function createIconElement(sec) {
-    if (window.lucide && sec.lucideIcon) {
-      const i = document.createElement("i");
-      i.setAttribute("data-lucide", sec.lucideIcon);
-      i.setAttribute("aria-hidden", "true");
-      return i;
+    const paths = sec.lucideIcon ? ICON_PATHS[sec.lucideIcon] : null;
+    if (paths) {
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("fill", "none");
+      svg.setAttribute("stroke", "currentColor");
+      svg.setAttribute("stroke-width", "2");
+      svg.setAttribute("stroke-linecap", "round");
+      svg.setAttribute("stroke-linejoin", "round");
+      svg.setAttribute("aria-hidden", "true");
+      svg.innerHTML = paths;
+      return svg;
     }
     const span = document.createElement("span");
     span.textContent = sec.icon || "📌";
     return span;
   }
 
-  function initExternalLibs() {
-    if (window.lucide && typeof window.lucide.createIcons === "function") {
-      window.lucide.createIcons();
-    }
-    if (window.AOS && typeof window.AOS.init === "function") {
-      window.AOS.init({
-        duration: 650,
-        easing: "ease-out-cubic",
-        once: true,
-        offset: 30
-      });
-    }
+  function prefersLite() {
+    return (
+      window.matchMedia("(max-width: 900px)").matches ||
+      window.matchMedia("(pointer: coarse)").matches
+    );
   }
 
   function initCursorGradient() {
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (
+      (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) ||
+      prefersLite()
+    ) {
       return;
     }
 
@@ -204,8 +226,18 @@
         activeCard.style.setProperty("--card-y", `${targetY - rect.top}px`);
       }
 
+      if (document.hidden) {
+        rafId = null;
+        return;
+      }
       rafId = window.requestAnimationFrame(animateMesh);
     }
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && rafId === null) {
+        rafId = window.requestAnimationFrame(animateMesh);
+      }
+    });
 
     window.addEventListener(
       "pointermove",
@@ -300,9 +332,13 @@
         if (particles.length > 500) {
           particles.splice(0, particles.length - 500);
         }
+
+        start();
       },
       { passive: true }
     );
+
+    let running = false;
 
     function animate() {
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
@@ -340,10 +376,23 @@
       }
 
       ctx.globalCompositeOperation = "source-over";
+
+      if (particles.length === 0 || document.hidden) {
+        running = false;
+        return;
+      }
       window.requestAnimationFrame(animate);
     }
 
-    window.requestAnimationFrame(animate);
+    function start() {
+      if (running) return;
+      running = true;
+      window.requestAnimationFrame(animate);
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && particles.length > 0) start();
+    });
   }
 
   window.AppCommon = {
@@ -354,7 +403,7 @@
     initLiquidTrail,
     navigateWithTransition,
     createIconElement,
-    initExternalLibs,
+    prefersLite,
     getTopicUrl,
     getInitials,
     renderTopMenu,

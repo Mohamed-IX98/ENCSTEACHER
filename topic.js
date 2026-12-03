@@ -140,7 +140,6 @@
     initReadingProgress();
     const index = getRequestedIndex();
     renderTopic(index);
-    common.initExternalLibs();
   }
 
   init();
